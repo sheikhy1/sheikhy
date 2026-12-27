@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Noto Naskh Arabic", "Times New Roman", serif;
+  --font-sans: "Noto Sans Arabic", "Segoe UI", sans-serif;
+  --color-bg: #0b0b0f;
+  --color-surface: #14141c;
+  --color-fg: #f6f4fb;
+  --color-muted: #b7b3c7;
+  --color-gold: #25f4ee;
+  --color-ink: #0b0b0f;
+  --color-pink: #fe2c55;
+  --color-ig: #e1306c;
+}
+
+html[lang="ar"],
+html[lang="ku"] {
+  --font-display: "Noto Naskh Arabic", "Noto Sans Arabic", serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0b0b0f;
+    background-image:
+      radial-gradient(ellipse at 8% -8%, color-mix(in srgb, #833ab4 42%, transparent), transparent 46%),
+      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, #fe2c55 28%, transparent), transparent 42%),
+      radial-gradient(ellipse at 70% 110%, color-mix(in srgb, #25f4ee 18%, transparent), transparent 46%);
+    background-attachment: fixed;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-display);
+    font-weight: 560;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #25f4ee;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #fe2c55;
+    color: white;
+  }
+}
+
+.spine {
+  writing-mode: vertical-rl;
+}
+
+.panel {
+  position: relative;
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, #ffffff 6%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 16%, transparent);
+  padding: 1.25rem;
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #25f4ee 12%, transparent),
+    0 18px 50px color-mix(in srgb, black 45%, transparent),
+    inset 0 1px 0 color-mix(in srgb, white 14%, transparent);
+}
+
+.glass {
+  border-radius: 1rem;
+  background: color-mix(in srgb, #ffffff 5%, transparent);
+  border: 1px solid color-mix(in srgb, #833ab4 35%, transparent);
+  padding: 0.9rem;
+  backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass:hover {
+  border-color: color-mix(in srgb, #25f4ee 55%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, #fe2c55 22%, transparent);
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, #25f4ee 40%, transparent);
+  background: color-mix(in srgb, #0b0b0f 55%, transparent);
+  padding: 0.9rem 1rem;
+  color: var(--color-fg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field:focus {
+  border-color: #e1306c;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, #fe2c55 28%, transparent),
+    0 0 28px color-mix(in srgb, #25f4ee 32%, transparent);
+  outline: none;
+}
+
+.btn-go,
+.btn-dl {
+  background-image: linear-gradient(100deg, #833ab4, #e1306c 52%, #f77737);
+  color: white;
+  box-shadow: 0 10px 28px color-mix(in srgb, #e1306c 32%, transparent);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-go:hover:not(:disabled),
+.btn-dl:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #25f4ee 50%, transparent),
+    0 12px 32px color-mix(in srgb, #fe2c55 40%, transparent);
+}
+
+.btn-ghost {
+  border: 1px solid color-mix(in srgb, #25f4ee 45%, transparent);
+  color: #f6f4fb;
+  background: color-mix(in srgb, #ffffff 4%, transparent);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  border-color: #fe2c55;
+  box-shadow: 0 0 18px color-mix(in srgb, #25f4ee 28%, transparent);
+  color: #25f4ee;
+}
+
+.lang-btn {
+  min-height: 2.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lang-on {
+  background-image: linear-gradient(100deg, #833ab4, #e1306c, #f77737);
+  color: white;
+  box-shadow: 0 0 16px color-mix(in srgb, #fe2c55 35%, transparent);
+}
+
+.chip-on {
+  background: color-mix(in srgb, #25f4ee 16%, transparent);
+  color: #25f4ee;
+  box-shadow: inset 0 0 0 1px #25f4ee;
+}
+
+.stage {
+  animation: sheikhy-rise 0.35s ease;
+}
+
+.spin {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid color-mix(in srgb, white 35%, transparent);
+  border-top-color: white;
+  border-radius: 999px;
+  animation: sheikhy-spin 0.7s linear infinite;
+}
+
+.toast {
+  position: fixed;
+  z-index: 40;
+  inset-inline: 1rem;
+  bottom: 1.25rem;
+  margin-inline: auto;
+  max-width: 28rem;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  background: color-mix(in srgb, #0b0b0f 78%, transparent);
+  color: white;
+  border: 1px solid color-mix(in srgb, #25f4ee 55%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 24px color-mix(in srgb, #fe2c55 32%, transparent);
+  animation: sheikhy-rise 0.25s ease;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid color-mix(in srgb, white 10%, transparent);
+  background: color-mix(in srgb, #0b0b0f 72%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+@keyframes sheikhy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sheikhy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
