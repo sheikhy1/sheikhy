@@ -18,12 +18,6 @@ type Reading = {
 const LANG_KEY = "sheikhy-lang";
 const HIST_KEY = "sheikhy-history";
 
-const SAMPLES = {
-  ig: "https://www.instagram.com/reel/DhMVoGKvv_N/",
-  story: "https://www.instagram.com/stories/instagram/",
-  tt: "https://www.tiktok.com/@scout2015/video/6718335390845095173",
-};
-
 function fileHref(remote: string, name: string, inline = false) {
   const query = new URLSearchParams({ src: remote, name });
   if (inline) query.set("inline", "1");
@@ -269,15 +263,6 @@ export function SheikhyApp() {
                   </button>
                 </div>
               </form>
-
-              <div className="mt-4 flex flex-wrap gap-2 text-sm">
-                <button type="button" className="btn-ghost min-h-11 rounded-full px-3 text-gold" onClick={() => setUrl(SAMPLES.ig)}>
-                  {t.sampleIg}
-                </button>
-                <button type="button" className="btn-ghost min-h-11 rounded-full px-3 text-gold" onClick={() => setUrl(SAMPLES.tt)}>
-                  {t.sampleTt}
-                </button>
-              </div>
 
               {error ? (
                 <p className="mt-4 border-s-2 border-pink ps-3 text-sm" role="alert">
