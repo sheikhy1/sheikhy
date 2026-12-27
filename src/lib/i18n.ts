@@ -12,10 +12,6 @@ export type Dict = {
   clear: string;
   read: string;
   reading: string;
-  samples: string;
-  sampleIg: string;
-  sampleTt: string;
-  sampleStory: string;
   recent: string;
   none: string;
   clipboardBlocked: string;
@@ -115,10 +111,6 @@ const en: Dict = {
   clear: "Clear",
   read: "Download",
   reading: "Fetching",
-  samples: "Try",
-  sampleIg: "A reel",
-  sampleTt: "A TikTok",
-  sampleStory: "A story",
   recent: "On this device",
   none: "Nothing kept yet.",
   clipboardBlocked: "The browser blocked the clipboard. Paste the link by hand.",
@@ -299,10 +291,6 @@ const ar: Dict = {
   clear: "مسح",
   read: "تنزيل",
   reading: "جارٍ الجلب",
-  samples: "جرّب",
-  sampleIg: "ريل",
-  sampleTt: "تيك توك",
-  sampleStory: "ستوري",
   recent: "السجل على هذا الجهاز",
   none: "لا شيء محفوظ بعد.",
   clipboardBlocked: "المتصفح منع الوصول إلى الحافظة. الصق الرابط يدوياً.",
@@ -464,10 +452,6 @@ const ku: Dict = {
   clear: "ژێبرن",
   read: "داگرتن",
   reading: "دئینین",
-  samples: "تاقیکرن",
-  sampleIg: "ڕیل",
-  sampleTt: "تیکتۆک",
-  sampleStory: "چیرۆک",
   recent: "ل سەر ڤێ ئامێرێ هاتینە خواندن",
   none: "هێشتا تشت نەهاتیە هێلان.",
   clipboardBlocked: "وێبگەڕێ دەستێ کلیپبۆردێ گرت. لینکێ ب دەستێ خۆ بنڤیسە.",
